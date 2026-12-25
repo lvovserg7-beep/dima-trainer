@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Nunito', 'PT Sans', sans-serif;
+}
+
+body {
+  user-select: none;
+  overflow: hidden auto;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Gentle sway on a mistake: no red, no flashing. */
+.sway {
+  animation: sway 0.9s ease-in-out;
+}
+
+@keyframes sway {
+  25% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}

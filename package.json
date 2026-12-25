@@ -1,0 +1,79 @@
+{
+  "name": "dima-trainer",
+  "productName": "Тренажёр Димы",
+  "version": "0.3.0",
+  "description": "Перерыв от видео: тренажёр чтения, внимания и счёта",
+  "author": "Аллсан",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lvovserg7-beep/dima-trainer.git"
+  },
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "keyblocker": "node scripts/build-keyblocker.mjs",
+    "images": "node scripts/fetch-images.mjs",
+    "audio": "python scripts/generate-audio.py",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.electron.json && npm run keyblocker",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win",
+    "publish": "npm run build && electron-builder --win --publish always"
+  },
+  "build": {
+    "appId": "ru.spectr.dimatrainer",
+    "productName": "DimaTrainer",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "electron/media.ps1",
+        "to": "media.ps1"
+      },
+      {
+        "from": "resources/keyblocker.exe",
+        "to": "keyblocker.exe"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Тренажёр Димы",
+      "artifactName": "DimaTrainer-Setup-${version}.exe"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "lvovserg7-beep",
+      "repo": "dima-trainer",
+      "releaseType": "release"
+    }
+  },
+  "dependencies": {
+    "@fontsource/nunito": "^5.3.1",
+    "electron-updater": "^6.8.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9",
+    "vite": "^8.4.5"
+  }
+}

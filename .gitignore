@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-electron/
+release/
+resources/keyblocker.exe
+scripts/audio-review.html
+*.log
+.DS_Store
+Thumbs.db
