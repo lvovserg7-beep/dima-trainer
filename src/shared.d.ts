@@ -8,6 +8,8 @@ export interface Settings {
   postponeMinutes: number
   /** Added to the next interval if the child starts the mission early. */
   bonusMinutes: number
+  /** Number of tasks per mission in which the child can get help; null means unlimited. */
+  hintLimit: number | null
 }
 
 export interface TrainerState {

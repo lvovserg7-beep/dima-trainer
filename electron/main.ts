@@ -169,6 +169,10 @@ function cleanSettings(input: Settings): Settings {
     // Zero switches the feature off.
     postponeMinutes: Math.min(30, Math.max(0, Math.round(input.postponeMinutes) || 0)),
     bonusMinutes: Math.min(60, Math.max(0, Math.round(input.bonusMinutes) || 0)),
+    hintLimit:
+      typeof input.hintLimit === 'number' && Number.isFinite(input.hintLimit)
+        ? Math.min(20, Math.max(0, Math.round(input.hintLimit)))
+        : null,
   }
 }
 

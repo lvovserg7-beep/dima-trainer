@@ -28,6 +28,7 @@ export const defaultSettings: Settings = {
   autoStart: true,
   postponeMinutes: 3,
   bonusMinutes: 5,
+  hintLimit: null,
 }
 
 const file = () => join(app.getPath('userData'), 'settings.json')

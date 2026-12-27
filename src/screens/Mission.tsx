@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { sayPhrase } from '../audio'
 import { CleanStars } from '../components/CleanStars'
 import { MathTaskView } from '../components/MathTaskView'
@@ -17,6 +17,19 @@ export function Mission({ settings }: { settings: Settings }) {
   /** A voluntary second mission: the video is already earned. */
   const [bonus, setBonus] = useState(false)
   const [parent, setParent] = useState(false)
+  const [hintsUsed, setHintsUsed] = useState(0)
+  const hintsUsedRef = useRef(0)
+  const hintLimit = settings.hintLimit ?? null
+
+  const hints = {
+    remaining: hintLimit === null ? null : Math.max(0, hintLimit - hintsUsed),
+    take: () => {
+      if (hintLimit !== null && hintsUsedRef.current >= hintLimit) return false
+      hintsUsedRef.current += 1
+      setHintsUsed(hintsUsedRef.current)
+      return true
+    },
+  }
 
   useEffect(() => {
     void window.trainer?.ready()
@@ -36,6 +49,8 @@ export function Mission({ settings }: { settings: Settings }) {
     setTasks(buildMission(id, settings))
     setIndex(0)
     setResults([])
+    hintsUsedRef.current = 0
+    setHintsUsed(0)
   }
 
   const next = (clean: boolean) => {
@@ -69,8 +84,9 @@ export function Mission({ settings }: { settings: Settings }) {
           </button>
         )}
         {task && (
-          <div className="w-full">
+          <div className="flex w-full flex-wrap items-center justify-center gap-x-8 gap-y-2">
             <CleanStars results={results} total={tasks.length} />
+            {hints.remaining !== null && <span className="text-2xl font-bold">Осталось подсказок: {hints.remaining}</span>}
           </div>
         )}
       </header>
@@ -96,9 +112,9 @@ export function Mission({ settings }: { settings: Settings }) {
           </div>
         )}
 
-        {task?.kind === 'reading' && <ReadingTaskView key={index} task={task} onDone={next} />}
+        {task?.kind === 'reading' && <ReadingTaskView key={index} task={task} hints={hints} onDone={next} />}
         {task?.kind === 'math' && (
-          <MathTaskView key={index} task={task} image={look!.object} onDone={next} />
+          <MathTaskView key={index} task={task} image={look!.object} hints={hints} onDone={next} />
         )}
 
         {finished && look && (

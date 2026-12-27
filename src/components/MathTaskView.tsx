@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { sayPhrase, sayPraise } from '../audio'
 import type { MathTask } from '../content'
+import { useTaskHint, type HintControl } from './useTaskHint'
 
 /** Level 1: countable objects. Subtracted ones are faded. */
 function Objects({ task, image }: { task: MathTask; image: string }) {
@@ -52,24 +53,30 @@ function TenFrames({ task }: { task: MathTask }) {
 export function MathTaskView({
   task,
   image,
+  hints,
   onDone,
 }: {
   task: MathTask
   image: string
+  hints: HintControl
   onDone: (clean: boolean) => void
 }) {
   const [wrong, setWrong] = useState<number[]>([])
   const [shaking, setShaking] = useState<number | null>(null)
   const [solved, setSolved] = useState(false)
   const done = useRef(false)
-  const reveal = wrong.length >= 2
+  const help = useTaskHint(hints)
+  const helpAllowed = !help.limited || help.used
+  const reveal = wrong.length >= 2 && helpAllowed
 
   const choose = async (value: number) => {
     if (done.current || wrong.includes(value)) return
     if (value !== task.answer) {
+      let helped = false
+      if (wrong.length >= 1 || task.level === 2) helped = help.request()
       setWrong((list) => [...list, value])
       setShaking(value)
-      await sayPhrase(wrong.length ? 'look' : 'retry')
+      await sayPhrase(wrong.length && helped ? 'look' : 'retry')
       return
     }
     done.current = true
@@ -85,7 +92,7 @@ export function MathTaskView({
         {task.a} {task.op} {task.b} = {solved ? task.answer : '?'}
       </div>
       {/* A mistake on level 2 brings the visual support back. */}
-      {task.level === 1 || (task.level === 2 && wrong.length > 0) ? (
+      {task.level === 1 || (task.level === 2 && wrong.length > 0 && helpAllowed) ? (
         <Objects task={task} image={image} />
       ) : task.level === 3 ? (
         <TenFrames task={task} />

@@ -21,6 +21,7 @@ const preview: TrainerState = {
     autoStart: false,
     postponeMinutes: 3,
     bonusMinutes: 5,
+    hintLimit: null,
   },
   hasPin: true,
   enabled: true,

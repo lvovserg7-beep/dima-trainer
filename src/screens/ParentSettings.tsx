@@ -112,6 +112,34 @@ export function ParentSettings({ state }: { state: TrainerState }) {
       <Field label="Заданий в миссии">
         <Choice value={settings.missionLength} options={[[5, '5'], [8, '8'], [10, '10']]} onChange={(v) => change({ missionLength: v })} />
       </Field>
+      <div className="flex flex-col items-center gap-2">
+        <label className="flex items-center gap-3 text-lg font-bold">
+          <input
+            type="checkbox"
+            className="h-6 w-6"
+            checked={settings.hintLimit != null}
+            onChange={(e) => change({ hintLimit: e.target.checked ? 3 : null })}
+          />
+          Ограничить количество подсказок за миссию
+        </label>
+        {settings.hintLimit != null && (
+          <>
+            <input
+              type="number"
+              min={0}
+              max={20}
+              aria-label="Количество подсказок за миссию"
+              value={settings.hintLimit}
+              onChange={(e) => change({ hintLimit: Math.min(20, Math.max(0, Math.round(Number(e.target.value)) || 0)) })}
+              className="w-28 rounded-xl border border-slate-300 bg-white p-3"
+            />
+            <p className="max-w-md text-center text-slate-600">
+              Одна подсказка открывает помощь в одном задании: озвучку слогов и подсветку ответа после ошибок. 0 — без
+              подсказок.
+            </p>
+          </>
+        )}
+      </div>
       <Field label="Уровень чтения">
         <Choice value={settings.readingLevel} options={[[1, 'L1'], [2, 'L2'], [3, 'L3']]} onChange={(v) => change({ readingLevel: v })} />
       </Field>

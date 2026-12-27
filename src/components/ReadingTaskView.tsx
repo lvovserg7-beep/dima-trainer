@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { sayBySyllables, sayPhrase, sayPraise, saySyllable } from '../audio'
 import type { ReadingTask } from '../content'
+import { useTaskHint, type HintControl } from './useTaskHint'
 
 const HINT_DELAY_MS = 12000
 const NEXT_TASK_DELAY_MS = 1200
 
-export function ReadingTaskView({ task, onDone }: { task: ReadingTask; onDone: (clean: boolean) => void }) {
+export function ReadingTaskView({
+  task,
+  hints,
+  onDone,
+}: {
+  task: ReadingTask
+  hints: HintControl
+  onDone: (clean: boolean) => void
+}) {
+  const help = useTaskHint(hints)
   const [wrong, setWrong] = useState<string[]>([])
   const [shaking, setShaking] = useState<string | null>(null)
   const [hint, setHint] = useState(false)
@@ -17,17 +27,18 @@ export function ReadingTaskView({ task, onDone }: { task: ReadingTask; onDone: (
     return () => clearTimeout(timer)
   }, [])
 
-  const reveal = wrong.length >= 2
+  const reveal = wrong.length >= 2 && (!help.limited || help.used)
   // Syllables are marked on levels 1-2, and everywhere after a mistake.
-  const split = task.level <= 2 || wrong.length > 0
+  const split = task.level <= 2 || (wrong.length > 0 && (!help.limited || help.used))
 
   const choose = async (id: string) => {
     if (done.current || wrong.includes(id)) return
     if (id !== task.target.id) {
+      const revealed = wrong.length >= 1 && help.request()
       setWrong((list) => [...list, id])
       setShaking(id)
       setHint(true)
-      await sayPhrase(wrong.length ? 'look' : 'retry')
+      await sayPhrase(revealed ? 'look' : 'retry')
       return
     }
     done.current = true
@@ -45,7 +56,7 @@ export function ReadingTaskView({ task, onDone }: { task: ReadingTask; onDone: (
             {i > 0 && split && <span className="px-2 opacity-40">-</span>}
             <button
               className={`rounded-2xl hover:bg-current/10 ${split && i % 2 ? 'text-[#c2703d]' : ''}`}
-              onClick={() => !solved && void saySyllable(syllable)}
+              onClick={() => !solved && help.request() && void saySyllable(syllable)}
             >
               {syllable}
             </button>
@@ -54,12 +65,13 @@ export function ReadingTaskView({ task, onDone }: { task: ReadingTask; onDone: (
       </div>
 
       <button
-        className={`rounded-full px-8 py-4 text-2xl font-bold transition-all duration-700 ${
-          hint ? 'bg-[#ffd98a] text-[#4a3710] shadow-[0_0_30px_#ffd98a]' : 'bg-current/10'
+        disabled={!help.available}
+        className={`rounded-full px-8 py-4 text-2xl font-bold transition-all duration-700 disabled:cursor-default disabled:opacity-50 ${
+          hint && help.available ? 'bg-[#ffd98a] text-[#4a3710] shadow-[0_0_30px_#ffd98a]' : 'bg-current/10'
         }`}
-        onClick={() => !solved && void sayBySyllables(task.target)}
+        onClick={() => !solved && help.request() && void sayBySyllables(task.target)}
       >
-        Послушать по слогам
+        {help.available ? 'Послушать по слогам' : 'Подсказки закончились'}
       </button>
 
       <div className="flex flex-wrap items-center justify-center gap-6">
