@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
-import { sayPhrase, sayPraise } from '../audio'
+import { useEffect } from 'react'
+import { clip, say, sayNext, sayPhrase, sayPraise, type Clip } from '../audio'
 import type { MathTask } from '../content'
-import { useTaskHint, type HintControl } from './useTaskHint'
+import { cardClass, HelpButton, ReplayButton } from './ui'
+import { useAttempt, type TaskProps } from './useAttempt'
 
-/** Level 1: countable objects. Subtracted ones are faded. */
+/** Countable objects. Subtracted ones are faded. */
 function Objects({ task, image }: { task: MathTask; image: string }) {
   const group = (count: number, faded = 0) => (
     <div className="grid grid-cols-5 gap-2 rounded-3xl bg-white/80 p-4">
@@ -40,8 +41,8 @@ function TenFrames({ task }: { task: MathTask }) {
       {[0, 10].map((start) => (
         <div key={start} className="grid grid-cols-5 gap-1 rounded-2xl bg-[#8a93a8] p-1">
           {Array.from({ length: 10 }, (_, i) => (
-            <div key={i} className="flex h-16 w-16 items-center justify-center rounded-lg bg-white">
-              <div className={`h-11 w-11 rounded-full ${color(start + i)}`} />
+            <div key={i} className="flex h-14 w-14 items-center justify-center rounded-lg bg-white">
+              <div className={`h-10 w-10 rounded-full ${color(start + i)}`} />
             </div>
           ))}
         </div>
@@ -50,66 +51,73 @@ function TenFrames({ task }: { task: MathTask }) {
   )
 }
 
-export function MathTaskView({
-  task,
-  image,
-  hints,
-  onDone,
-}: {
-  task: MathTask
-  image: string
-  hints: HintControl
-  onDone: (clean: boolean) => void
-}) {
-  const [wrong, setWrong] = useState<number[]>([])
-  const [shaking, setShaking] = useState<number | null>(null)
-  const [solved, setSolved] = useState(false)
-  const done = useRef(false)
-  const help = useTaskHint(hints)
-  const helpAllowed = !help.limited || help.used
-  const reveal = wrong.length >= 2 && helpAllowed
+/** An example or a small story: heard, seen as objects and then as numbers. */
+export function MathTaskView({ task, image, lead, hints, onDone }: TaskProps<MathTask> & { image: string }) {
+  const attempt = useAttempt(hints, onDone)
+  const example = `${task.a} ${task.op} ${task.b}`
+  const question: Clip[] = task.story
+    ? [clip.story(task.story)]
+    : [clip.number(task.a), clip.phrase(task.op === '+' ? 'plus' : 'minus'), clip.number(task.b)]
+  const reveal = attempt.help >= 2
 
-  const choose = async (value: number) => {
-    if (done.current || wrong.includes(value)) return
-    if (value !== task.answer) {
-      let helped = false
-      if (wrong.length >= 1 || task.level === 2) helped = help.request()
-      setWrong((list) => [...list, value])
-      setShaking(value)
-      await sayPhrase(wrong.length && helped ? 'look' : 'retry')
+  useEffect(() => {
+    void sayNext([...lead, ...question])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const choose = (value: number) => {
+    const id = String(value)
+    if (attempt.isDone() || attempt.wrong.includes(id)) return
+    if (value === task.answer) {
+      // The praise keeps playing while the next task appears.
+      void sayPraise(clip.number(task.answer))
+      attempt.finish(task.story?.text ?? example)
       return
     }
-    done.current = true
-    setSolved(true)
-    // The praise keeps playing while the next task appears.
-    void sayPraise()
-    setTimeout(() => onDone(wrong.length === 0), 900)
+    attempt.miss(id)
+    const second = attempt.wrong.length >= 1
+    // A mistake on level 2 brings the pictures back, the second one shows the answer.
+    const helped = (second || task.level === 2) && attempt.autoHelp()
+    if (helped) attempt.raiseHelp(second ? 2 : 1)
+    void sayPhrase(second && helped ? 'look' : 'retry')
   }
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-10">
-      <div className="text-[80px] font-extrabold">
-        {task.a} {task.op} {task.b} = {solved ? task.answer : '?'}
+    <div className="flex h-full flex-col items-center justify-center gap-7">
+      <div className="flex items-center gap-8">
+        <ReplayButton clips={question} />
+        <div data-math={example} className="text-[80px] leading-none font-extrabold whitespace-nowrap">
+          {example} = {attempt.solved ? task.answer : '?'}
+        </div>
       </div>
-      {/* A mistake on level 2 brings the visual support back. */}
-      {task.level === 1 || (task.level === 2 && wrong.length > 0 && helpAllowed) ? (
+      {task.level === 1 || (task.level === 2 && attempt.help > 0) ? (
         <Objects task={task} image={image} />
       ) : task.level === 3 ? (
         <TenFrames task={task} />
-      ) : null}
+      ) : (
+        <HelpButton
+          available={attempt.available}
+          onClick={() => {
+            if (!attempt.askHelp()) return
+            attempt.raiseHelp(1)
+            void say(question)
+          }}
+        />
+      )}
       <div className="flex gap-6">
         {task.choices.map((value) => (
           <button
             key={value}
-            onClick={() => void choose(value)}
-            onAnimationEnd={() => setShaking(null)}
-            className={`h-32 w-32 rounded-3xl border-4 bg-white text-6xl font-extrabold text-[#2b3553] shadow-md transition-all duration-150 hover:-translate-y-1 ${
-              value === task.answer && solved
-                ? 'border-[#6fbf8b]'
-                : value === task.answer && reveal
-                  ? 'border-[#ffc94d]'
-                  : 'border-transparent'
-            } ${wrong.includes(value) ? 'opacity-40' : ''} ${shaking === value ? 'sway' : ''}`}
+            data-answer={value === task.answer || undefined}
+            data-demo={value === task.answer || undefined}
+            onClick={() => choose(value)}
+            onAnimationEnd={attempt.stopShaking}
+            className={`h-32 w-32 text-6xl ${cardClass({
+              solved: value === task.answer && attempt.solved,
+              reveal: value === task.answer && reveal,
+              faded: attempt.wrong.includes(String(value)),
+              shaking: attempt.shaking === String(value),
+            })}`}
           >
             {value}
           </button>

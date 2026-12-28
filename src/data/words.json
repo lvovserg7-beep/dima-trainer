@@ -8,7 +8,8 @@
     ],
     "level": 1,
     "theme": "animals",
-    "image": "images/lisa.svg"
+    "image": "images/lisa.svg",
+    "group": "animal"
   },
   {
     "id": "sova",
@@ -19,7 +20,8 @@
     ],
     "level": 1,
     "theme": "animals",
-    "image": "images/sova.svg"
+    "image": "images/sova.svg",
+    "group": "animal"
   },
   {
     "id": "koza",
@@ -30,7 +32,8 @@
     ],
     "level": 1,
     "theme": "animals",
-    "image": "images/koza.svg"
+    "image": "images/koza.svg",
+    "group": "animal"
   },
   {
     "id": "ryba",
@@ -41,7 +44,8 @@
     ],
     "level": 1,
     "theme": "animals",
-    "image": "images/ryba.svg"
+    "image": "images/ryba.svg",
+    "group": "animal"
   },
   {
     "id": "zhaba",
@@ -52,7 +56,8 @@
     ],
     "level": 1,
     "theme": "animals",
-    "image": "images/zhaba.svg"
+    "image": "images/zhaba.svg",
+    "group": "animal"
   },
   {
     "id": "muha",
@@ -63,7 +68,31 @@
     ],
     "level": 1,
     "theme": "animals",
-    "image": "images/muha.svg"
+    "image": "images/muha.svg",
+    "group": "animal"
+  },
+  {
+    "id": "lama",
+    "word": "ЛАМА",
+    "syllables": [
+      "ЛА",
+      "МА"
+    ],
+    "level": 1,
+    "theme": "animals",
+    "image": "images/lama.svg",
+    "group": "animal"
+  },
+  {
+    "id": "lapa",
+    "word": "ЛАПА",
+    "syllables": [
+      "ЛА",
+      "ПА"
+    ],
+    "level": 1,
+    "theme": "animals",
+    "image": "images/lapa.svg"
   },
   {
     "id": "luna",
@@ -96,7 +125,42 @@
     ],
     "level": 1,
     "theme": "robots",
-    "image": "images/pila.svg"
+    "image": "images/pila.svg",
+    "group": "tool"
+  },
+  {
+    "id": "lupa",
+    "word": "ЛУПА",
+    "syllables": [
+      "ЛУ",
+      "ПА"
+    ],
+    "level": 1,
+    "theme": "robots",
+    "image": "images/lupa.svg"
+  },
+  {
+    "id": "vesy",
+    "word": "ВЕСЫ",
+    "syllables": [
+      "ВЕ",
+      "СЫ"
+    ],
+    "level": 1,
+    "theme": "robots",
+    "image": "images/vesy.svg"
+  },
+  {
+    "id": "fura",
+    "word": "ФУРА",
+    "syllables": [
+      "ФУ",
+      "РА"
+    ],
+    "level": 1,
+    "theme": "cars",
+    "image": "images/fura.svg",
+    "group": "transport"
   },
   {
     "id": "ruka",
@@ -107,7 +171,8 @@
     ],
     "level": 1,
     "theme": "common",
-    "image": "images/ruka.svg"
+    "image": "images/ruka.svg",
+    "group": "body"
   },
   {
     "id": "noga",
@@ -118,7 +183,43 @@
     ],
     "level": 1,
     "theme": "common",
-    "image": "images/noga.svg"
+    "image": "images/noga.svg",
+    "group": "body"
+  },
+  {
+    "id": "uho",
+    "word": "УХО",
+    "syllables": [
+      "У",
+      "ХО"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/uho.svg",
+    "group": "body"
+  },
+  {
+    "id": "guby",
+    "word": "ГУБЫ",
+    "syllables": [
+      "ГУ",
+      "БЫ"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/guby.svg",
+    "group": "body"
+  },
+  {
+    "id": "litso",
+    "word": "ЛИЦО",
+    "syllables": [
+      "ЛИ",
+      "ЦО"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/litso.svg"
   },
   {
     "id": "roza",
@@ -165,6 +266,17 @@
     "image": "images/sani.svg"
   },
   {
+    "id": "lyzhi",
+    "word": "ЛЫЖИ",
+    "syllables": [
+      "ЛЫ",
+      "ЖИ"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/lyzhi.svg"
+  },
+  {
     "id": "dynya",
     "word": "ДЫНЯ",
     "syllables": [
@@ -173,7 +285,55 @@
     ],
     "level": 1,
     "theme": "common",
-    "image": "images/dynya.svg"
+    "image": "images/dynya.svg",
+    "group": "food"
+  },
+  {
+    "id": "kivi",
+    "word": "КИВИ",
+    "syllables": [
+      "КИ",
+      "ВИ"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/kivi.svg",
+    "group": "food"
+  },
+  {
+    "id": "sushi",
+    "word": "СУШИ",
+    "syllables": [
+      "СУ",
+      "ШИ"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/sushi.svg",
+    "group": "food"
+  },
+  {
+    "id": "kasha",
+    "word": "КАША",
+    "syllables": [
+      "КА",
+      "ША"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/kasha.svg",
+    "group": "food"
+  },
+  {
+    "id": "kofe",
+    "word": "КОФЕ",
+    "syllables": [
+      "КО",
+      "ФЕ"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/kofe.svg"
   },
   {
     "id": "kedy",
@@ -198,6 +358,94 @@
     "image": "images/voda.svg"
   },
   {
+    "id": "more",
+    "word": "МОРЕ",
+    "syllables": [
+      "МО",
+      "РЕ"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/more.svg"
+  },
+  {
+    "id": "tucha",
+    "word": "ТУЧА",
+    "syllables": [
+      "ТУ",
+      "ЧА"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/tucha.svg"
+  },
+  {
+    "id": "noty",
+    "word": "НОТЫ",
+    "syllables": [
+      "НО",
+      "ТЫ"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/noty.svg"
+  },
+  {
+    "id": "busy",
+    "word": "БУСЫ",
+    "syllables": [
+      "БУ",
+      "СЫ"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/busy.svg"
+  },
+  {
+    "id": "pero",
+    "word": "ПЕРО",
+    "syllables": [
+      "ПЕ",
+      "РО"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/pero.svg"
+  },
+  {
+    "id": "vaza",
+    "word": "ВАЗА",
+    "syllables": [
+      "ВА",
+      "ЗА"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/vaza.svg"
+  },
+  {
+    "id": "rama",
+    "word": "РАМА",
+    "syllables": [
+      "РА",
+      "МА"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/rama.svg"
+  },
+  {
+    "id": "yama",
+    "word": "ЯМА",
+    "syllables": [
+      "Я",
+      "МА"
+    ],
+    "level": 1,
+    "theme": "common",
+    "image": "images/yama.svg"
+  },
+  {
     "id": "kot",
     "word": "КОТ",
     "syllables": [
@@ -205,7 +453,8 @@
     ],
     "level": 2,
     "theme": "animals",
-    "image": "images/kot.svg"
+    "image": "images/kot.svg",
+    "group": "animal"
   },
   {
     "id": "volk",
@@ -215,7 +464,8 @@
     ],
     "level": 2,
     "theme": "animals",
-    "image": "images/volk.svg"
+    "image": "images/volk.svg",
+    "group": "animal"
   },
   {
     "id": "slon",
@@ -225,7 +475,8 @@
     ],
     "level": 2,
     "theme": "animals",
-    "image": "images/slon.svg"
+    "image": "images/slon.svg",
+    "group": "animal"
   },
   {
     "id": "tigr",
@@ -235,7 +486,8 @@
     ],
     "level": 2,
     "theme": "animals",
-    "image": "images/tigr.svg"
+    "image": "images/tigr.svg",
+    "group": "animal"
   },
   {
     "id": "lev",
@@ -245,7 +497,8 @@
     ],
     "level": 2,
     "theme": "animals",
-    "image": "images/lev.svg"
+    "image": "images/lev.svg",
+    "group": "animal"
   },
   {
     "id": "ezh",
@@ -255,7 +508,8 @@
     ],
     "level": 2,
     "theme": "animals",
-    "image": "images/ezh.svg"
+    "image": "images/ezh.svg",
+    "group": "animal"
   },
   {
     "id": "kit",
@@ -265,7 +519,8 @@
     ],
     "level": 2,
     "theme": "animals",
-    "image": "images/kit.svg"
+    "image": "images/kit.svg",
+    "group": "animal"
   },
   {
     "id": "krab",
@@ -275,7 +530,8 @@
     ],
     "level": 2,
     "theme": "animals",
-    "image": "images/krab.svg"
+    "image": "images/krab.svg",
+    "group": "animal"
   },
   {
     "id": "zhuk",
@@ -285,7 +541,92 @@
     ],
     "level": 2,
     "theme": "animals",
-    "image": "images/zhuk.svg"
+    "image": "images/zhuk.svg",
+    "group": "animal"
+  },
+  {
+    "id": "zebra",
+    "word": "ЗЕБРА",
+    "syllables": [
+      "ЗЕБ",
+      "РА"
+    ],
+    "level": 2,
+    "theme": "animals",
+    "image": "images/zebra.svg",
+    "group": "animal"
+  },
+  {
+    "id": "zhiraf",
+    "word": "ЖИРАФ",
+    "syllables": [
+      "ЖИ",
+      "РАФ"
+    ],
+    "level": 2,
+    "theme": "animals",
+    "image": "images/zhiraf.svg",
+    "group": "animal"
+  },
+  {
+    "id": "panda",
+    "word": "ПАНДА",
+    "syllables": [
+      "ПАН",
+      "ДА"
+    ],
+    "level": 2,
+    "theme": "animals",
+    "image": "images/panda.svg",
+    "group": "animal"
+  },
+  {
+    "id": "zayats",
+    "word": "ЗАЯЦ",
+    "syllables": [
+      "ЗА",
+      "ЯЦ"
+    ],
+    "level": 2,
+    "theme": "animals",
+    "image": "images/zayats.svg",
+    "group": "animal"
+  },
+  {
+    "id": "zmeya",
+    "word": "ЗМЕЯ",
+    "syllables": [
+      "ЗМЕ",
+      "Я"
+    ],
+    "level": 2,
+    "theme": "animals",
+    "image": "images/zmeya.svg",
+    "group": "animal"
+  },
+  {
+    "id": "pchela",
+    "word": "ПЧЕЛА",
+    "syllables": [
+      "ПЧЕ",
+      "ЛА"
+    ],
+    "level": 2,
+    "theme": "animals",
+    "image": "images/pchela.svg",
+    "group": "animal"
+  },
+  {
+    "id": "pauk",
+    "word": "ПАУК",
+    "syllables": [
+      "ПА",
+      "УК"
+    ],
+    "level": 2,
+    "theme": "animals",
+    "image": "images/pauk.svg",
+    "group": "animal"
   },
   {
     "id": "robot",
@@ -331,6 +672,17 @@
     "image": "images/klyuch.svg"
   },
   {
+    "id": "zamok",
+    "word": "ЗАМОК",
+    "syllables": [
+      "ЗА",
+      "МОК"
+    ],
+    "level": 2,
+    "theme": "robots",
+    "image": "images/zamok.svg"
+  },
+  {
     "id": "flag",
     "word": "ФЛАГ",
     "syllables": [
@@ -349,7 +701,44 @@
     ],
     "level": 2,
     "theme": "cars",
-    "image": "images/poezd.svg"
+    "image": "images/poezd.svg",
+    "group": "transport"
+  },
+  {
+    "id": "taksi",
+    "word": "ТАКСИ",
+    "syllables": [
+      "ТАК",
+      "СИ"
+    ],
+    "level": 2,
+    "theme": "cars",
+    "image": "images/taksi.svg",
+    "group": "transport"
+  },
+  {
+    "id": "metro",
+    "word": "МЕТРО",
+    "syllables": [
+      "МЕТ",
+      "РО"
+    ],
+    "level": 2,
+    "theme": "cars",
+    "image": "images/metro.svg",
+    "group": "transport"
+  },
+  {
+    "id": "traktor",
+    "word": "ТРАКТОР",
+    "syllables": [
+      "ТРАК",
+      "ТОР"
+    ],
+    "level": 2,
+    "theme": "cars",
+    "image": "images/traktor.svg",
+    "group": "transport"
   },
   {
     "id": "sputnik",
@@ -374,6 +763,39 @@
     "image": "images/kompas.svg"
   },
   {
+    "id": "zvezda",
+    "word": "ЗВЕЗДА",
+    "syllables": [
+      "ЗВЕЗ",
+      "ДА"
+    ],
+    "level": 2,
+    "theme": "space",
+    "image": "images/zvezda.svg"
+  },
+  {
+    "id": "zemlya",
+    "word": "ЗЕМЛЯ",
+    "syllables": [
+      "ЗЕМ",
+      "ЛЯ"
+    ],
+    "level": 2,
+    "theme": "space",
+    "image": "images/zemlya.svg"
+  },
+  {
+    "id": "solntse",
+    "word": "СОЛНЦЕ",
+    "syllables": [
+      "СОЛН",
+      "ЦЕ"
+    ],
+    "level": 2,
+    "theme": "space",
+    "image": "images/solntse.svg"
+  },
+  {
     "id": "dom",
     "word": "ДОМ",
     "syllables": [
@@ -394,6 +816,16 @@
     "image": "images/myach.svg"
   },
   {
+    "id": "shar",
+    "word": "ШАР",
+    "syllables": [
+      "ШАР"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/shar.svg"
+  },
+  {
     "id": "syr",
     "word": "СЫР",
     "syllables": [
@@ -401,7 +833,111 @@
     ],
     "level": 2,
     "theme": "common",
-    "image": "images/syr.svg"
+    "image": "images/syr.svg",
+    "group": "food"
+  },
+  {
+    "id": "hleb",
+    "word": "ХЛЕБ",
+    "syllables": [
+      "ХЛЕБ"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/hleb.svg",
+    "group": "food"
+  },
+  {
+    "id": "tort",
+    "word": "ТОРТ",
+    "syllables": [
+      "ТОРТ"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/tort.svg",
+    "group": "food"
+  },
+  {
+    "id": "med",
+    "word": "МЁД",
+    "syllables": [
+      "МЁД"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/med.svg",
+    "group": "food"
+  },
+  {
+    "id": "luk",
+    "word": "ЛУК",
+    "syllables": [
+      "ЛУК"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/luk.svg",
+    "group": "food"
+  },
+  {
+    "id": "ris",
+    "word": "РИС",
+    "syllables": [
+      "РИС"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/ris.svg",
+    "group": "food"
+  },
+  {
+    "id": "limon",
+    "word": "ЛИМОН",
+    "syllables": [
+      "ЛИ",
+      "МОН"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/limon.svg",
+    "group": "food"
+  },
+  {
+    "id": "banan",
+    "word": "БАНАН",
+    "syllables": [
+      "БА",
+      "НАН"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/banan.svg",
+    "group": "food"
+  },
+  {
+    "id": "arbuz",
+    "word": "АРБУЗ",
+    "syllables": [
+      "АР",
+      "БУЗ"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/arbuz.svg",
+    "group": "food"
+  },
+  {
+    "id": "grusha",
+    "word": "ГРУША",
+    "syllables": [
+      "ГРУ",
+      "ША"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/grusha.svg",
+    "group": "food"
   },
   {
     "id": "zont",
@@ -431,7 +967,41 @@
     ],
     "level": 2,
     "theme": "common",
-    "image": "images/zub.svg"
+    "image": "images/zub.svg",
+    "group": "body"
+  },
+  {
+    "id": "nos",
+    "word": "НОС",
+    "syllables": [
+      "НОС"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/nos.svg",
+    "group": "body"
+  },
+  {
+    "id": "okno",
+    "word": "ОКНО",
+    "syllables": [
+      "ОК",
+      "НО"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/okno.svg"
+  },
+  {
+    "id": "kniga",
+    "word": "КНИГА",
+    "syllables": [
+      "КНИ",
+      "ГА"
+    ],
+    "level": 2,
+    "theme": "common",
+    "image": "images/kniga.svg"
   },
   {
     "id": "mashina",
@@ -443,7 +1013,8 @@
     ],
     "level": 3,
     "theme": "cars",
-    "image": "images/mashina.svg"
+    "image": "images/mashina.svg",
+    "group": "transport"
   },
   {
     "id": "avtobus",
@@ -455,7 +1026,8 @@
     ],
     "level": 3,
     "theme": "cars",
-    "image": "images/avtobus.svg"
+    "image": "images/avtobus.svg",
+    "group": "transport"
   },
   {
     "id": "svetofor",
@@ -479,7 +1051,8 @@
     ],
     "level": 3,
     "theme": "cars",
-    "image": "images/gruzovik.svg"
+    "image": "images/gruzovik.svg",
+    "group": "transport"
   },
   {
     "id": "mototsikl",
@@ -491,7 +1064,8 @@
     ],
     "level": 3,
     "theme": "cars",
-    "image": "images/mototsikl.svg"
+    "image": "images/mototsikl.svg",
+    "group": "transport"
   },
   {
     "id": "vertolet",
@@ -503,7 +1077,45 @@
     ],
     "level": 3,
     "theme": "cars",
-    "image": "images/vertolet.svg"
+    "image": "images/vertolet.svg",
+    "group": "transport"
+  },
+  {
+    "id": "samokat",
+    "word": "САМОКАТ",
+    "syllables": [
+      "СА",
+      "МО",
+      "КАТ"
+    ],
+    "level": 3,
+    "theme": "cars",
+    "image": "images/samokat.svg",
+    "group": "transport"
+  },
+  {
+    "id": "doroga",
+    "word": "ДОРОГА",
+    "syllables": [
+      "ДО",
+      "РО",
+      "ГА"
+    ],
+    "level": 3,
+    "theme": "cars",
+    "image": "images/doroga.svg"
+  },
+  {
+    "id": "koleso",
+    "word": "КОЛЕСО",
+    "syllables": [
+      "КО",
+      "ЛЕ",
+      "СО"
+    ],
+    "level": 3,
+    "theme": "cars",
+    "image": "images/koleso.svg"
   },
   {
     "id": "raketa",
@@ -539,7 +1151,8 @@
     ],
     "level": 3,
     "theme": "space",
-    "image": "images/samolet.svg"
+    "image": "images/samolet.svg",
+    "group": "transport"
   },
   {
     "id": "teleskop",
@@ -554,6 +1167,30 @@
     "image": "images/teleskop.svg"
   },
   {
+    "id": "kometa",
+    "word": "КОМЕТА",
+    "syllables": [
+      "КО",
+      "МЕ",
+      "ТА"
+    ],
+    "level": 3,
+    "theme": "space",
+    "image": "images/kometa.svg"
+  },
+  {
+    "id": "antenna",
+    "word": "АНТЕННА",
+    "syllables": [
+      "АН",
+      "ТЕН",
+      "НА"
+    ],
+    "level": 3,
+    "theme": "space",
+    "image": "images/antenna.svg"
+  },
+  {
     "id": "korova",
     "word": "КОРОВА",
     "syllables": [
@@ -563,7 +1200,8 @@
     ],
     "level": 3,
     "theme": "animals",
-    "image": "images/korova.svg"
+    "image": "images/korova.svg",
+    "group": "animal"
   },
   {
     "id": "sobaka",
@@ -575,7 +1213,8 @@
     ],
     "level": 3,
     "theme": "animals",
-    "image": "images/sobaka.svg"
+    "image": "images/sobaka.svg",
+    "group": "animal"
   },
   {
     "id": "krokodil",
@@ -587,7 +1226,8 @@
     ],
     "level": 3,
     "theme": "animals",
-    "image": "images/krokodil.svg"
+    "image": "images/krokodil.svg",
+    "group": "animal"
   },
   {
     "id": "popugay",
@@ -599,7 +1239,8 @@
     ],
     "level": 3,
     "theme": "animals",
-    "image": "images/popugay.svg"
+    "image": "images/popugay.svg",
+    "group": "animal"
   },
   {
     "id": "begemot",
@@ -611,7 +1252,8 @@
     ],
     "level": 3,
     "theme": "animals",
-    "image": "images/begemot.svg"
+    "image": "images/begemot.svg",
+    "group": "animal"
   },
   {
     "id": "kenguru",
@@ -623,7 +1265,21 @@
     ],
     "level": 3,
     "theme": "animals",
-    "image": "images/kenguru.svg"
+    "image": "images/kenguru.svg",
+    "group": "animal"
+  },
+  {
+    "id": "osminog",
+    "word": "ОСЬМИНОГ",
+    "syllables": [
+      "ОСЬ",
+      "МИ",
+      "НОГ"
+    ],
+    "level": 3,
+    "theme": "animals",
+    "image": "images/osminog.svg",
+    "group": "animal"
   },
   {
     "id": "molotok",
@@ -635,7 +1291,8 @@
     ],
     "level": 3,
     "theme": "robots",
-    "image": "images/molotok.svg"
+    "image": "images/molotok.svg",
+    "group": "tool"
   },
   {
     "id": "otvertka",
@@ -647,7 +1304,8 @@
     ],
     "level": 3,
     "theme": "robots",
-    "image": "images/otvertka.svg"
+    "image": "images/otvertka.svg",
+    "group": "tool"
   },
   {
     "id": "shesternya",
@@ -660,5 +1318,78 @@
     "level": 3,
     "theme": "robots",
     "image": "images/shesternya.svg"
+  },
+  {
+    "id": "gitara",
+    "word": "ГИТАРА",
+    "syllables": [
+      "ГИ",
+      "ТА",
+      "РА"
+    ],
+    "level": 3,
+    "theme": "common",
+    "image": "images/gitara.svg"
+  },
+  {
+    "id": "baraban",
+    "word": "БАРАБАН",
+    "syllables": [
+      "БА",
+      "РА",
+      "БАН"
+    ],
+    "level": 3,
+    "theme": "common",
+    "image": "images/baraban.svg"
+  },
+  {
+    "id": "korona",
+    "word": "КОРОНА",
+    "syllables": [
+      "КО",
+      "РО",
+      "НА"
+    ],
+    "level": 3,
+    "theme": "common",
+    "image": "images/korona.svg"
+  },
+  {
+    "id": "moneta",
+    "word": "МОНЕТА",
+    "syllables": [
+      "МО",
+      "НЕ",
+      "ТА"
+    ],
+    "level": 3,
+    "theme": "common",
+    "image": "images/moneta.svg"
+  },
+  {
+    "id": "raduga",
+    "word": "РАДУГА",
+    "syllables": [
+      "РА",
+      "ДУ",
+      "ГА"
+    ],
+    "level": 3,
+    "theme": "common",
+    "image": "images/raduga.svg"
+  },
+  {
+    "id": "pomidor",
+    "word": "ПОМИДОР",
+    "syllables": [
+      "ПО",
+      "МИ",
+      "ДОР"
+    ],
+    "level": 3,
+    "theme": "common",
+    "image": "images/pomidor.svg",
+    "group": "food"
   }
 ]

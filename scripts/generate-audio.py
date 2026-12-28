@@ -20,11 +20,36 @@ from trim_audio import trim_all
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO = ROOT / "public" / "audio"
 DATA = ROOT / "src" / "data"
+NUMBERS = (
+    "ноль один два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать "
+    "четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать двадцать"
+).split()
 
 
 def syllable_key(syllable: str) -> str:
     # Same rule as syllableKey() in src/audio.ts.
     return "-".join(format(ord(char), "x") for char in syllable)
+
+
+# The voice reads some short syllables wrongly: "ла" comes out as "ло", "по" as "па", "ок" as "окей".
+# A doubled vowel keeps the right sound. With "ы" it drifts towards "и", so it is used only for "а" and "о".
+# The files in public/audio/syllables were checked by speech recognition, and some had their ends cut off.
+# --force records them anew and loses that, so listen to the result in scripts/audio-review.html.
+# БУЗ and ЗВЕЗ were cut out of "буззза" and "зве́ззза" to keep the final з voiced.
+SYLLABLE_SPEECH = {
+    "ОК": "окк", "ОТ": "о́т!", "ЖА": "жа", "ЛО": "ло", "ЗО": "зо", "МО": "мо!", "ЦО": "цо!",
+    "БУ": "буу", "ЛЕ": "ле!", "ПЕ": "пее!", "ФЕ": "фе?", "ЦЕ": "цэээ", "СВЕ": "свее", "ЕЗД": "е́зд",
+    "НАН": "нан!", "НИТ": "ниит!", "ТЕН": "те́н", "ТЕР": "теер?", "УК": "уук", "ПЧЕ": "пчээ",
+}
+
+
+def syllable_speech(syllable: str) -> str:
+    if syllable in SYLLABLE_SPEECH:
+        return SYLLABLE_SPEECH[syllable]
+    text = syllable.lower()
+    if len(text) > 1 and text[-1] in "ао":
+        return text + text[-1]
+    return text
 
 
 async def record(text: str, path: Path, voice: str, rate: str) -> None:
@@ -52,10 +77,25 @@ async def main() -> None:
 
     words = json.loads((DATA / "words.json").read_text(encoding="utf-8"))
     phrases = json.loads((DATA / "phrases.json").read_text(encoding="utf-8"))
-    syllables = sorted({s for w in words for s in w["syllables"]})
+    cards = json.loads((DATA / "cards.json").read_text(encoding="utf-8"))
+    truth = json.loads((DATA / "truth.json").read_text(encoding="utf-8"))
+    stories = json.loads((DATA / "stories.json").read_text(encoding="utf-8"))
+    letters = json.loads((DATA / "letters.json").read_text(encoding="utf-8"))
 
-    jobs = [(w["word"].lower(), AUDIO / "words" / f"{w['id']}.mp3", "-15%") for w in words]
-    jobs += [(s.lower(), AUDIO / "syllables" / f"{syllable_key(s)}.mp3", "-25%") for s in syllables]
+    # Syllables of the first level: every consonant with every vowel.
+    vowels = letters["allVowels"]
+    consonants = letters["consonants"] + [x for x in letters["next"] if x not in vowels]
+    first_level = {c + v for c in consonants for v in vowels} - set(letters["never"])
+    syllables = sorted({s for w in words for s in w["syllables"]} | first_level)
+
+    jobs = [(name, AUDIO / "numbers" / f"{n}.mp3", "-10%") for n, name in enumerate(NUMBERS)]
+    jobs += [(c["fact"], AUDIO / "cards" / f"{c['id']}.mp3", "-10%") for c in cards]
+    jobs += [(t["text"], AUDIO / "truth" / f"{t['id']}.mp3", "-10%") for t in truth]
+    jobs += [(t["why"], AUDIO / "truth" / f"{t['id']}-why.mp3", "-10%") for t in truth]
+    jobs += [(s["text"], AUDIO / "stories" / f"{s['id']}.mp3", "-12%") for s in stories]
+    jobs += [("батарейка", AUDIO / "words" / "battery.mp3", "-15%")]
+    jobs += [(w["word"].lower(), AUDIO / "words" / f"{w['id']}.mp3", "-15%") for w in words]
+    jobs += [(syllable_speech(s), AUDIO / "syllables" / f"{syllable_key(s)}.mp3", "-25%") for s in syllables]
     jobs += [(text, AUDIO / "phrases" / f"{key}.mp3", "-5%") for key, text in phrases.items()]
 
     failed = []

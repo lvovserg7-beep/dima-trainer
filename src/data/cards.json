@@ -1,0 +1,29 @@
+[
+  { "id": "gruzovik", "theme": "cars", "word": "ГРУЗОВИК", "image": "images/gruzovik.svg", "fact": "Колесо самого большого грузовика вдвое выше взрослого человека." },
+  { "id": "avtobus", "theme": "cars", "word": "АВТОБУС", "image": "images/avtobus.svg", "fact": "Бывают длинные автобусы с гармошкой посередине. Так им легче поворачивать." },
+  { "id": "poezd", "theme": "cars", "word": "ПОЕЗД", "image": "images/poezd.svg", "fact": "У поезда нет руля. Его ведут рельсы." },
+  { "id": "vertolet", "theme": "cars", "word": "ВЕРТОЛЁТ", "image": "images/vertolet.svg", "fact": "Вертолёт умеет висеть в воздухе на одном месте." },
+  { "id": "mototsikl", "theme": "cars", "word": "МОТОЦИКЛ", "image": "images/mototsikl.svg", "fact": "На повороте мотоцикл наклоняется набок." },
+  { "id": "traktor", "theme": "cars", "word": "ТРАКТОР", "image": "images/traktor.svg", "fact": "У трактора большие колёса, чтобы не застревать в поле." },
+
+  { "id": "robot", "theme": "robots", "word": "РОБОТ", "image": "images/robot.svg", "fact": "Роботы помогают людям собирать машины на заводе." },
+  { "id": "magnit", "theme": "robots", "word": "МАГНИТ", "image": "images/magnit.svg", "fact": "Магнит притягивает железо, а дерево не притягивает." },
+  { "id": "lampa", "theme": "robots", "word": "ЛАМПА", "image": "images/lampa.svg", "fact": "Раньше ламп не было, и по вечерам люди зажигали свечи." },
+  { "id": "shesternya", "theme": "robots", "word": "ШЕСТЕРНЯ", "image": "images/shesternya.svg", "fact": "Одна шестерня крутит другую своими зубчиками." },
+  { "id": "battery", "theme": "robots", "word": "БАТАРЕЙКА", "image": "images/battery.svg", "fact": "В батарейке хранится энергия. От неё работают игрушки и фонарики." },
+  { "id": "molotok", "theme": "robots", "word": "МОЛОТОК", "image": "images/molotok.svg", "fact": "Молоток тяжёлый, поэтому он легко забивает гвозди." },
+
+  { "id": "raketa", "theme": "space", "word": "РАКЕТА", "image": "images/raketa.svg", "fact": "Ракета летит намного быстрее самолёта." },
+  { "id": "luna", "theme": "space", "word": "ЛУНА", "image": "images/luna.svg", "fact": "На Луне уже побывали люди." },
+  { "id": "planeta", "theme": "space", "word": "ПЛАНЕТА", "image": "images/planeta.svg", "fact": "Это Сатурн. Его кольца состоят из льда и камней." },
+  { "id": "sputnik", "theme": "space", "word": "СПУТНИК", "image": "images/sputnik.svg", "fact": "Спутник летает вокруг Земли и помогает находить дорогу." },
+  { "id": "teleskop", "theme": "space", "word": "ТЕЛЕСКОП", "image": "images/teleskop.svg", "fact": "В телескоп можно рассмотреть Луну и далёкие планеты." },
+  { "id": "solntse", "theme": "space", "word": "СОЛНЦЕ", "image": "images/solntse.svg", "fact": "Солнце — это звезда. Она самая близкая к нам." },
+
+  { "id": "kit", "theme": "animals", "word": "КИТ", "image": "images/kit.svg", "fact": "Кит живёт в воде, но дышит воздухом." },
+  { "id": "slon", "theme": "animals", "word": "СЛОН", "image": "images/slon.svg", "fact": "Слон набирает воду хоботом и выливает её себе в рот." },
+  { "id": "sova", "theme": "animals", "word": "СОВА", "image": "images/sova.svg", "fact": "Сова летает очень тихо, и мыши её не слышат." },
+  { "id": "ezh", "theme": "animals", "word": "ЁЖ", "image": "images/ezh.svg", "fact": "Когда ёж боится, он сворачивается в клубок." },
+  { "id": "krab", "theme": "animals", "word": "КРАБ", "image": "images/krab.svg", "fact": "Краб чаще всего ходит боком." },
+  { "id": "osminog", "theme": "animals", "word": "ОСЬМИНОГ", "image": "images/osminog.svg", "fact": "У осьминога три сердца." }
+]

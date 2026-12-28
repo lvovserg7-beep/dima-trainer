@@ -2,6 +2,8 @@
 import type { Settings } from '../src/shared'
 
 export const WARNING_SECONDS = 60
+/** Updates are looked for this long before a break. */
+export const UPDATE_SECONDS = 5 * 60
 
 export interface Cycle {
   /** Extra time earned by starting the previous mission early. */
@@ -10,6 +12,8 @@ export interface Cycle {
   postponed: number
   /** The child chose to do the mission right away. */
   early: boolean
+  /** The update has already been looked for in this cycle. */
+  updateChecked?: boolean
 }
 
 export const newCycle = (bonus = 0): Cycle => ({ bonus, postponed: 0, early: false })

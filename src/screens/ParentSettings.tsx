@@ -1,15 +1,32 @@
 import { useEffect, useState } from 'react'
+import { childIds, children } from '../children'
 import { PinPad } from '../components/PinPad'
-import type { Settings, TrainerState, UpdateStatus } from '../shared'
+import { games } from '../content'
+import { autoLength, MISSIONS_PER_GAME, openGames } from '../session'
+import type { ChildId, GameId, Settings, TrainerState, UpdateStatus } from '../shared'
+import { missionsSinceGames } from '../storage'
+import { ParentProgress } from './ParentProgress'
+
+const steps: [number, string][] = [
+  [0, 'Слоги: выбор из 2'],
+  [1, 'Слоги и дочитывание слова'],
+  [2, 'Слова: ЛИ-СА'],
+  [3, 'Похожие слова: КОЗА, РОЗА'],
+  [4, 'Закрытые слоги: КОТ, ЛАМПА'],
+  [5, 'Длинные слова: МАШИНА'],
+]
 
 export function ParentSettings({ state }: { state: TrainerState }) {
   const [hasPin, setHasPin] = useState(state.hasPin)
   const [open, setOpen] = useState(state.authorized)
   const [firstPin, setFirstPin] = useState('')
-  const [settings, setSettings] = useState<Settings>(state.settings)
+  const [child, setChild] = useState<ChildId>(state.lastChild)
+  const [profiles, setProfiles] = useState(state.profiles)
+  const settings = profiles[child]
   const [saved, setSaved] = useState(false)
+  const [tab, setTab] = useState<'settings' | 'progress'>('settings')
   const [enabled, setEnabled] = useState(state.enabled)
-  const [update, setUpdate] = useState<UpdateStatus>({ state: 'idle', current: state.version })
+  const [update, setUpdate] = useState<UpdateStatus>(state.update ?? { state: 'idle', current: state.version })
 
   useEffect(() => window.trainer?.onUpdateStatus(setUpdate), [])
 
@@ -57,17 +74,71 @@ export function ParentSettings({ state }: { state: TrainerState }) {
   }
 
   const change = (part: Partial<Settings>) => {
-    setSettings({ ...settings, ...part })
+    setProfiles((all) => {
+      const next = { ...all, [child]: { ...all[child], ...part } }
+      // Starting with Windows is a setting of the computer.
+      if (part.autoStart !== undefined) for (const id of childIds) next[id] = { ...next[id], autoStart: part.autoStart }
+      return next
+    })
     setSaved(false)
   }
   const save = async () => {
-    await window.trainer!.saveSettings(settings)
+    for (const id of childIds) await window.trainer!.saveSettings(id, profiles[id])
     setSaved(true)
+  }
+
+  const tabs = (
+    <>
+    <div className="flex gap-3">
+      {childIds.map((id) => (
+        <button
+          key={id}
+          aria-pressed={child === id}
+          className={`flex items-center gap-3 rounded-2xl border-4 px-6 py-2 text-2xl font-extrabold ${children[id].background} ${child === id ? 'border-[#2b3553]' : 'border-transparent opacity-60'}`}
+          onClick={() => setChild(id)}
+        >
+          <img src={children[id].picture} alt="" className="h-12 w-12" />
+          {children[id].name}
+        </button>
+      ))}
+    </div>
+    <div className="flex gap-2 rounded-2xl bg-white p-2">
+      {([['settings', 'Настройки'], ['progress', 'Прогресс']] as const).map(([id, label]) => (
+        <button
+          key={id}
+          className={`rounded-xl px-8 py-3 text-xl font-extrabold ${tab === id ? 'bg-[#2b3553] text-white' : ''}`}
+          onClick={() => setTab(id)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+    </>
+  )
+  if (tab === 'progress') {
+    return (
+      <Page>
+        {tabs}
+        <ParentProgress key={child} child={child} />
+      </Page>
+    )
+  }
+
+  const missions = missionsSinceGames(child)
+  const opened = openGames(missions, settings.disabledGames)
+  const toggleGame = (id: GameId, on: boolean) =>
+    change({ disabledGames: on ? settings.disabledGames.filter((g) => g !== id) : [...settings.disabledGames, id] })
+  const allowed = games.filter((g) => !settings.disabledGames.includes(g.id))
+  const gameState = (id: GameId) => {
+    if (settings.disabledGames.includes(id)) return 'выключена'
+    if (opened.includes(id)) return 'открыта'
+    const left = (allowed.findIndex((g) => g.id === id) + 1) * MISSIONS_PER_GAME - missions
+    return `откроется, осталось миссий: ${left}`
   }
 
   return (
     <Page>
-      <h1 className="text-3xl font-extrabold">Настройки</h1>
+      {tabs}
       <div className={`flex flex-col items-center gap-3 rounded-2xl p-4 ${enabled ? 'bg-white' : 'bg-slate-200'}`}>
         <span className="text-lg font-bold">
           {enabled ? 'Тренажёр включён' : 'Тренажёр отключён: перерывов не будет'}
@@ -79,6 +150,7 @@ export function ParentSettings({ state }: { state: TrainerState }) {
           {enabled ? 'Отключить' : 'Включить'}
         </button>
       </div>
+      <h2 className="text-2xl font-extrabold">Настройки: {children[child].name}</h2>
       <Field label="Перерыв через (минут за компьютером)">
         <input
           type="number"
@@ -109,8 +181,11 @@ export function ParentSettings({ state }: { state: TrainerState }) {
           className="w-28 rounded-xl border border-slate-300 bg-white p-3"
         />
       </Field>
+      <p className="max-w-lg text-center text-slate-600">
+        Время до следующего перерыва считается по настройкам того, кто играл последним.
+      </p>
       <Field label="Заданий в миссии">
-        <Choice value={settings.missionLength} options={[[5, '5'], [8, '8'], [10, '10']]} onChange={(v) => change({ missionLength: v })} />
+        <Choice value={settings.missionLength} options={[[0, `Растёт сама, сейчас ${autoLength(missions)}`], [5, '5'], [8, '8'], [10, '10']]} onChange={(v) => change({ missionLength: v })} />
       </Field>
       <div className="flex flex-col items-center gap-2">
         <label className="flex items-center gap-3 text-lg font-bold">
@@ -135,13 +210,25 @@ export function ParentSettings({ state }: { state: TrainerState }) {
             />
             <p className="max-w-md text-center text-slate-600">
               Одна подсказка открывает помощь в одном задании: озвучку слогов и подсветку ответа после ошибок. 0 — без
-              подсказок.
+              подсказок. Пока ребёнок учится читать, лучше не ограничивать.
             </p>
           </>
         )}
       </div>
-      <Field label="Уровень чтения">
-        <Choice value={settings.readingLevel} options={[[1, 'L1'], [2, 'L2'], [3, 'L3']]} onChange={(v) => change({ readingLevel: v })} />
+      <Field label="Ступень чтения">
+        <Choice value={settings.readingStep} options={steps} onChange={(v) => change({ readingStep: v })} />
+        <label className="flex items-center gap-3">
+          <input
+            type="checkbox"
+            className="h-6 w-6"
+            checked={settings.autoLevel}
+            onChange={(e) => change({ autoLevel: e.target.checked })}
+          />
+          Менять ступень самой программой
+        </label>
+        <p className="max-w-lg text-center text-slate-600">
+          Пять ответов подряд без помощи: шаг вперёд. Две ошибки подряд: шаг назад. Первая миссия сама подбирает ступень.
+        </p>
       </Field>
       <Field label="Уровень счёта">
         <Choice
@@ -150,6 +237,31 @@ export function ParentSettings({ state }: { state: TrainerState }) {
           onChange={(v) => change({ mathLevel: v })}
         />
       </Field>
+      <Field label="Игры">
+        <div className="flex w-full max-w-xl flex-col gap-2">
+          {games.map((game) => (
+            <div key={game.id} className="flex items-center gap-3 rounded-xl bg-white px-4 py-2">
+              <label className="flex flex-1 items-center gap-3">
+                <input
+                  type="checkbox"
+                  className="h-6 w-6"
+                  checked={!settings.disabledGames.includes(game.id)}
+                  onChange={(e) => toggleGame(game.id, e.target.checked)}
+                />
+                <span>
+                  <b>{game.title}</b>, {gameState(game.id)}
+                </span>
+              </label>
+              <button className="rounded-xl bg-slate-200 px-4 py-2" onClick={() => void window.trainer!.startTrial(child, game.id)}>
+                Посмотреть
+              </button>
+            </div>
+          ))}
+        </div>
+        <p className="max-w-lg text-center text-slate-600">
+          Новая игра открывается каждые {MISSIONS_PER_GAME} миссии, сначала программа показывает пример.
+        </p>
+      </Field>
       <label className="flex items-center gap-3 text-lg">
         <input
           type="checkbox"
@@ -157,12 +269,15 @@ export function ParentSettings({ state }: { state: TrainerState }) {
           checked={settings.autoStart}
           onChange={(e) => change({ autoStart: e.target.checked })}
         />
-        Запускать вместе с Windows
+        Запускать вместе с Windows (для всех)
       </label>
       <button className="rounded-2xl bg-[#6fbf8b] px-10 py-4 text-xl font-bold" onClick={() => void save()}>
         {saved ? 'Сохранено' : 'Сохранить'}
       </button>
-      <div className="flex gap-4">
+      <div className="flex flex-wrap justify-center gap-4">
+        <button className="rounded-2xl bg-white px-6 py-3 text-lg font-bold" onClick={() => void save().then(() => window.trainer!.startTrial(child))}>
+          Пробная миссия
+        </button>
         <button
           className="rounded-2xl bg-[#ffd98a] px-6 py-3 text-lg font-bold disabled:opacity-40"
           disabled={!enabled}
@@ -174,16 +289,19 @@ export function ParentSettings({ state }: { state: TrainerState }) {
           Закрыть приложение
         </button>
       </div>
+      <p className="max-w-lg text-center text-slate-600">
+        Пробная миссия открывается в обычном окне и не попадает в журнал. Проверяйте ею, чтобы не испортить статистику ребёнка.
+      </p>
       <div className="flex flex-col items-center gap-3 rounded-2xl bg-white p-4">
         <span className="text-lg font-bold">Версия {update.current}</span>
         <p className="text-center text-slate-600">{updateText(update)}</p>
         {update.state === 'available' || update.state === 'ready' ? (
           <button
             className="rounded-2xl bg-[#6fbf8b] px-8 py-3 text-lg font-bold disabled:opacity-40"
-            disabled={update.state === 'ready'}
+            disabled={update.state === 'ready' && !update.message}
             onClick={() => void window.trainer!.installUpdate()}
           >
-            Скачать и установить
+            {update.state === 'ready' ? 'Установить сейчас' : 'Скачать и установить'}
           </button>
         ) : (
           <button
@@ -207,9 +325,9 @@ function updateText(update: UpdateStatus): string {
   if (update.state === 'none') return 'Установлена последняя версия.'
   if (update.state === 'available') return `Доступна версия ${update.latest}.`
   if (update.state === 'downloading') return `Скачиваю… ${update.percent ?? 0}%`
-  if (update.state === 'ready') return 'Устанавливаю и перезапускаю…'
+  if (update.state === 'ready') return update.message ?? 'Устанавливаю и перезапускаю…'
   if (update.state === 'error' || update.state === 'dev') return update.message ?? ''
-  return 'Обновления берутся с GitHub. Нужен интернет.'
+  return 'Программа сама проверяет обновления за 5 минут до перерыва и устанавливает их. Нужен интернет.'
 }
 
 function Page({ children }: { children: React.ReactNode }) {
@@ -235,7 +353,7 @@ function Choice({
   onChange: (value: number) => void
 }) {
   return (
-    <div className="flex gap-2">
+    <div className="flex max-w-2xl flex-wrap justify-center gap-2">
       {options.map(([option, label]) => (
         <button
           key={option}

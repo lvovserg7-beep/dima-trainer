@@ -1,22 +1,33 @@
 import phrases from './data/phrases.json'
-import type { Word } from './content'
+import type { Card, Statement, Word } from './content'
 
 export type PhraseKey = keyof typeof phrases
 
-const SYLLABLE_GAP_MS = 150
+const GAP_MS = 150
 
-let current: HTMLAudioElement | null = null
-let turn = 0
+/** One recording and its text for the system voice in case the file is missing. */
+export interface Clip {
+  file: string
+  text: string
+}
 
 /** Same rule as syllable_key() in scripts/generate-audio.py. */
 const syllableKey = (syllable: string) => Array.from(syllable, (c) => c.charCodeAt(0).toString(16)).join('-')
 
-function stop() {
-  turn++
-  current?.pause()
-  current = null
-  window.speechSynthesis?.cancel()
+export const clip = {
+  phrase: (key: PhraseKey): Clip => ({ file: `phrases/${key}`, text: phrases[key] }),
+  syllable: (syllable: string): Clip => ({ file: `syllables/${syllableKey(syllable)}`, text: syllable }),
+  word: (word: Pick<Word, 'id' | 'word'>): Clip => ({ file: `words/${word.id}`, text: word.word }),
+  number: (n: number): Clip => ({ file: `numbers/${n}`, text: String(n) }),
+  fact: (card: Card): Clip => ({ file: `cards/${card.id}`, text: card.fact }),
+  statement: (s: Statement): Clip => ({ file: `truth/${s.id}`, text: s.text }),
+  why: (s: Statement): Clip => ({ file: `truth/${s.id}-why`, text: s.why }),
+  story: (s: { id: string; text: string }): Clip => ({ file: `stories/${s.id}`, text: s.text }),
 }
+
+let current: HTMLAudioElement | null = null
+let turn = 0
+let last: Promise<unknown> = Promise.resolve()
 
 function speak(text: string): Promise<void> {
   return new Promise((resolve) => {
@@ -31,8 +42,7 @@ function speak(text: string): Promise<void> {
 }
 
 /** Plays the local MP3 and falls back to the system voice if there is none. */
-function play(file: string, text: string, myTurn: number): Promise<void> {
-  if (myTurn !== turn) return Promise.resolve()
+function play({ file, text }: Clip, myTurn: number): Promise<void> {
   return new Promise((resolve) => {
     const audio = new Audio(`./audio/${file}.mp3`)
     current = audio
@@ -49,36 +59,40 @@ function play(file: string, text: string, myTurn: number): Promise<void> {
   })
 }
 
-export function sayPhrase(key: PhraseKey): Promise<void> {
-  stop()
-  return play(`phrases/${key}`, phrases[key], turn)
-}
+/** Interrupts whatever is playing. Resolves to false if it was interrupted itself. */
+export function say(clips: Clip | Clip[], gap = GAP_MS): Promise<boolean> {
+  const myTurn = ++turn
+  current?.pause()
+  current = null
+  window.speechSynthesis?.cancel()
 
-export function saySyllable(syllable: string): Promise<void> {
-  stop()
-  return play(`syllables/${syllableKey(syllable)}`, syllable, turn)
-}
-
-export function sayWord(word: Word): Promise<void> {
-  stop()
-  return play(`words/${word.id}`, word.word, turn)
-}
-
-/** Syllable by syllable, then nothing else: the child blends the word himself. */
-export async function sayBySyllables(word: Word): Promise<void> {
-  stop()
-  const myTurn = turn
-  for (const syllable of word.syllables) {
-    if (myTurn !== turn) return
-    await play(`syllables/${syllableKey(syllable)}`, syllable, myTurn)
-    await new Promise((r) => setTimeout(r, SYLLABLE_GAP_MS))
+  const run = async () => {
+    for (const [i, item] of [clips].flat().entries()) {
+      if (i > 0) await new Promise((r) => setTimeout(r, gap))
+      if (myTurn !== turn) return false
+      await play(item, myTurn)
+    }
+    return myTurn === turn
   }
+  const result = run()
+  last = result
+  return result
 }
 
-export async function sayPraise(word?: Word): Promise<void> {
-  if (word) await sayWord(word)
-  const myTurn = turn
-  await new Promise((r) => setTimeout(r, 200))
-  if (myTurn !== turn) return
-  await sayPhrase((['praise1', 'praise2', 'praise3'] as const)[Math.floor(Math.random() * 3)])
+/** Resolves when the current voice stops. */
+export const settled = () => last
+
+/** Waits for the praise of the previous task. Dropped if the child has already done something. */
+export async function sayNext(clips: Clip | Clip[]): Promise<boolean> {
+  const before = turn
+  await last
+  return before === turn ? say(clips) : false
+}
+
+export const sayPhrase = (key: PhraseKey) => say(clip.phrase(key))
+
+/** Repeats the answer and praises. */
+export function sayPraise(...answer: Clip[]): Promise<boolean> {
+  const praise = (['praise1', 'praise2', 'praise3'] as const)[Math.floor(Math.random() * 3)]
+  return say([...answer, clip.phrase(praise)], 200)
 }
