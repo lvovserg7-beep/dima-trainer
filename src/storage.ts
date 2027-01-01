@@ -1,3 +1,4 @@
+import { cards } from './content'
 import type { ChildId, GameId, ThemeId } from './shared'
 
 /** Progress of a child. Settings and PIN live in the main process, answers in the journal. */
@@ -29,7 +30,10 @@ export function loadProgress(child: ChildId = current): Progress {
   const empty: Progress = { version: 1, theme: null, missions: 0, base: null, cards: [], seenGames: [] }
   try {
     const saved = JSON.parse(localStorage.getItem(keyOf(child)) ?? '') as Progress
-    return saved.version === 1 ? { ...empty, ...saved } : empty
+    if (saved.version !== 1) return empty
+    const known = new Set(cards.map((c) => c.id))
+    // The hangar was filled with a new set: old card names no longer count.
+    return { ...empty, ...saved, cards: (saved.cards ?? []).filter((id) => known.has(id)) }
   } catch {
     return empty
   }

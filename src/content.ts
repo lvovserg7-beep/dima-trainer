@@ -59,6 +59,8 @@ export const themes: Record<
   robots: { title: 'Лаборатория', phrase: 'themeRobots', picture: 'images/robot.svg', object: 'images/battery.svg', background: 'bg-[#eaf5ee] text-[#22403a]' },
   space: { title: 'Космодром', phrase: 'themeSpace', picture: 'images/raketa.svg', object: 'images/planeta.svg', background: 'bg-[#1d2a4a] text-[#f2f4ff]' },
   animals: { title: 'Заповедник', phrase: 'themeAnimals', picture: 'images/lisa.svg', object: 'images/paw.svg', background: 'bg-[#f3f6e4] text-[#34421f]' },
+  sea: { title: 'Море', phrase: 'themeSea', picture: 'images/parusnik.svg', object: 'images/yakor.svg', background: 'bg-[#e7f4fa] text-[#1e3a4c]' },
+  farm: { title: 'Ферма', phrase: 'themeFarm', picture: 'images/korova.svg', object: 'images/yaytso.svg', background: 'bg-[#f6f0e4] text-[#3d3424]' },
 }
 export const themeIds = Object.keys(themes) as ThemeId[]
 

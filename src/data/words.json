@@ -1282,6 +1282,224 @@
     "group": "animal"
   },
   {
+    "id": "delfin",
+    "word": "ДЕЛЬФИН",
+    "syllables": [
+      "ДЕЛЬ",
+      "ФИН"
+    ],
+    "level": 2,
+    "theme": "sea",
+    "image": "images/delfin.svg",
+    "group": "animal"
+  },
+  {
+    "id": "tyulen",
+    "word": "ТЮЛЕНЬ",
+    "syllables": [
+      "ТЮ",
+      "ЛЕНЬ"
+    ],
+    "level": 2,
+    "theme": "sea",
+    "image": "images/tyulen.svg",
+    "group": "animal"
+  },
+  {
+    "id": "lodka",
+    "word": "ЛОДКА",
+    "syllables": [
+      "ЛОД",
+      "КА"
+    ],
+    "level": 2,
+    "theme": "sea",
+    "image": "images/lodka.svg"
+  },
+  {
+    "id": "parus",
+    "word": "ПАРУС",
+    "syllables": [
+      "ПА",
+      "РУС"
+    ],
+    "level": 2,
+    "theme": "sea",
+    "image": "images/parus.svg"
+  },
+  {
+    "id": "yakor",
+    "word": "ЯКОРЬ",
+    "syllables": [
+      "Я",
+      "КОРЬ"
+    ],
+    "level": 2,
+    "theme": "sea",
+    "image": "images/yakor.svg"
+  },
+  {
+    "id": "volna",
+    "word": "ВОЛНА",
+    "syllables": [
+      "ВОЛ",
+      "НА"
+    ],
+    "level": 2,
+    "theme": "sea",
+    "image": "images/volna.svg"
+  },
+  {
+    "id": "korabl",
+    "word": "КОРАБЛЬ",
+    "syllables": [
+      "КО",
+      "РАБЛЬ"
+    ],
+    "level": 2,
+    "theme": "sea",
+    "image": "images/korabl.svg",
+    "group": "transport"
+  },
+  {
+    "id": "cherepaha",
+    "word": "ЧЕРЕПАХА",
+    "syllables": [
+      "ЧЕ",
+      "РЕ",
+      "ПА",
+      "ХА"
+    ],
+    "level": 3,
+    "theme": "sea",
+    "image": "images/cherepaha.svg",
+    "group": "animal"
+  },
+  {
+    "id": "akula",
+    "word": "АКУЛА",
+    "syllables": [
+      "А",
+      "КУ",
+      "ЛА"
+    ],
+    "level": 3,
+    "theme": "sea",
+    "image": "images/akula.svg",
+    "group": "animal"
+  },
+  {
+    "id": "meduza",
+    "word": "МЕДУЗА",
+    "syllables": [
+      "МЕ",
+      "ДУ",
+      "ЗА"
+    ],
+    "level": 3,
+    "theme": "sea",
+    "image": "images/meduza.svg",
+    "group": "animal"
+  },
+  {
+    "id": "kuritsa",
+    "word": "КУРИЦА",
+    "syllables": [
+      "КУ",
+      "РИ",
+      "ЦА"
+    ],
+    "level": 3,
+    "theme": "farm",
+    "image": "images/kuritsa.svg",
+    "group": "animal"
+  },
+  {
+    "id": "loshad",
+    "word": "ЛОШАДЬ",
+    "syllables": [
+      "ЛО",
+      "ШАДЬ"
+    ],
+    "level": 2,
+    "theme": "farm",
+    "image": "images/loshad.svg",
+    "group": "animal"
+  },
+  {
+    "id": "svinya",
+    "word": "СВИНЬЯ",
+    "syllables": [
+      "СВИ",
+      "НЬЯ"
+    ],
+    "level": 2,
+    "theme": "farm",
+    "image": "images/svinya.svg",
+    "group": "animal"
+  },
+  {
+    "id": "ovtsa",
+    "word": "ОВЦА",
+    "syllables": [
+      "ОВ",
+      "ЦА"
+    ],
+    "level": 2,
+    "theme": "farm",
+    "image": "images/ovtsa.svg",
+    "group": "animal"
+  },
+  {
+    "id": "petuh",
+    "word": "ПЕТУХ",
+    "syllables": [
+      "ПЕ",
+      "ТУХ"
+    ],
+    "level": 2,
+    "theme": "farm",
+    "image": "images/petuh.svg",
+    "group": "animal"
+  },
+  {
+    "id": "utka",
+    "word": "УТКА",
+    "syllables": [
+      "УТ",
+      "КА"
+    ],
+    "level": 2,
+    "theme": "farm",
+    "image": "images/utka.svg",
+    "group": "animal"
+  },
+  {
+    "id": "tsyplenok",
+    "word": "ЦЫПЛЁНОК",
+    "syllables": [
+      "ЦЫП",
+      "ЛЁ",
+      "НОК"
+    ],
+    "level": 3,
+    "theme": "farm",
+    "image": "images/tsyplenok.svg",
+    "group": "animal"
+  },
+  {
+    "id": "yaytso",
+    "word": "ЯЙЦО",
+    "syllables": [
+      "ЯЙ",
+      "ЦО"
+    ],
+    "level": 2,
+    "theme": "farm",
+    "image": "images/yaytso.svg",
+    "group": "food"
+  },
+  {
     "id": "molotok",
     "word": "МОЛОТОК",
     "syllables": [

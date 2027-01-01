@@ -37,7 +37,7 @@ export function Collection({ entries, onBack }: { entries: JournalEntry[]; onBac
       </div>
 
       {tab === 'cards' ? (
-        <div className="grid grid-cols-6 gap-4" data-cards={opened.length}>
+        <div className="grid max-h-full grid-cols-6 gap-3 overflow-auto" data-cards={opened.length}>
           {cards.map((card) =>
             opened.includes(card.id) ? (
               <button
@@ -56,7 +56,7 @@ export function Collection({ entries, onBack }: { entries: JournalEntry[]; onBac
           )}
         </div>
       ) : (
-        <div className="grid w-full max-w-6xl flex-1 grid-cols-2 gap-5" data-words={mastered.length}>
+        <div className="grid w-full max-w-6xl flex-1 grid-cols-3 gap-4 overflow-auto" data-words={mastered.length}>
           {themeIds.map((theme) => (
             <div key={theme} className={`relative min-h-56 overflow-hidden rounded-3xl shadow-md ${themes[theme].background}`}>
               <Scene theme={theme} />

@@ -9,6 +9,8 @@ function Stop({ theme, index }: { theme: ThemeId; index: number }) {
   if (theme === 'space') return <div className="h-7 w-7 rounded-full" style={{ backgroundColor: planets[index % planets.length] }} />
   if (theme === 'animals') return <img src="images/paw.svg" alt="" className="h-10 w-10 opacity-45" />
   if (theme === 'robots') return <img src="images/shesternya.svg" alt="" className="h-7 w-7 opacity-60" />
+  if (theme === 'sea') return <img src="images/yakor.svg" alt="" className="h-8 w-8 opacity-50" />
+  if (theme === 'farm') return <img src="images/yaytso.svg" alt="" className="h-8 w-8 opacity-55" />
   return <div className="h-7 w-7 rounded-full border-4 border-[#b9a988] bg-white" />
 }
 
@@ -17,6 +19,8 @@ const track: Record<ThemeId, string> = {
   cars: 'h-5 rounded-full bg-[#b8ad9b]',
   robots: 'h-2 rounded-full bg-[#b5d3c1]',
   animals: 'h-1 border-t-4 border-dashed border-[#bccb8e]',
+  sea: 'h-2 rounded-full bg-[#8ebfd4]',
+  farm: 'h-4 rounded-full bg-[#cbb892]',
 }
 
 /** The robot gets a new part at every stop and is complete at the end. */
@@ -45,6 +49,8 @@ const vehicles: Partial<Record<ThemeId, { image: string; className: string }>> =
   space: { image: 'images/raketa.svg', className: 'rotate-45' },
   cars: { image: 'images/mashina.svg', className: '-scale-x-100' },
   animals: { image: 'images/lisa.svg', className: '' },
+  sea: { image: 'images/parusnik.svg', className: '' },
+  farm: { image: 'images/loshad.svg', className: '-scale-x-100' },
 }
 
 /** The way through the mission: one stop per task, a star lights up at each of them. */

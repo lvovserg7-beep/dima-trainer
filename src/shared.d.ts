@@ -1,6 +1,6 @@
 export type ChildId = 'dima' | 'veronika'
 
-export type ThemeId = 'cars' | 'robots' | 'space' | 'animals'
+export type ThemeId = 'cars' | 'robots' | 'space' | 'animals' | 'sea' | 'farm'
 
 export type GameId = 'build' | 'truth' | 'pairs' | 'odd' | 'order' | 'story'
 

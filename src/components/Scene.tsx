@@ -72,6 +72,27 @@ const scenes: Record<ThemeId, ReactNode> = {
       <path d="M0 780q420-80 820-20t780-20v160H0z" fill="#dbe5b8" />
     </>
   ),
+  sea: (
+    <>
+      <circle cx="1280" cy="140" r="58" fill="#f7e7b8" />
+      <path d="M0 520q280-40 560 10t560-20 480 30v360H0z" fill="#c5e4f2" />
+      <path d="M0 640q320 50 640 0t640 30 320-10v240H0z" fill="#a9d4e8" />
+      <path d="M0 760q400-30 800 10t800-20v150H0z" fill="#8ec4dc" />
+      <ellipse cx="220" cy="790" rx="90" ry="14" fill="#d8eef6" />
+      <ellipse cx="980" cy="820" rx="120" ry="16" fill="#d8eef6" />
+      <path d="M0 850h1600v50H0z" fill="#e8d7b0" />
+    </>
+  ),
+  farm: (
+    <>
+      <circle cx="240" cy="140" r="56" fill="#f6e3a8" />
+      <path d="M0 620q300-120 640-30t960-50v360H0z" fill="#e8d9b0" />
+      <path d="M1180 560h220v180h-220z" fill="#d9c49a" />
+      <path d="M1160 560l130-80 130 80z" fill="#c9a878" />
+      <rect x="1260" y="640" width="50" height="100" fill="#b8956a" />
+      <path d="M0 780q420-60 840-10t760-20v150H0z" fill="#d7c48a" />
+    </>
+  ),
 }
 
 export function Scene({ theme }: { theme: ThemeId }) {

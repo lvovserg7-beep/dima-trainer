@@ -192,15 +192,15 @@ export function Mission({
             <button className="flex items-center gap-4 text-5xl font-extrabold" onClick={() => void sayPhrase('where')}>
               Куда отправимся?
             </button>
-            <div className="grid grid-cols-2 gap-8">
+            <div className="grid grid-cols-3 gap-6">
               {themeIds.map((id) => (
                 <SpokenButton
                   key={id}
                   phrase={themes[id].phrase}
                   onClick={() => void start(id)}
-                  className={`h-60 w-80 border-6 ${themes[id].background} ${loadProgress().theme === id ? 'border-[#ffc94d]' : 'border-transparent'}`}
+                  className={`h-48 w-64 border-6 ${themes[id].background} ${loadProgress().theme === id ? 'border-[#ffc94d]' : 'border-transparent'}`}
                 >
-                  <img src={themes[id].picture} alt="" className="h-32 w-32" draggable={false} />
+                  <img src={themes[id].picture} alt="" className="h-24 w-24" draggable={false} />
                 </SpokenButton>
               ))}
             </div>
